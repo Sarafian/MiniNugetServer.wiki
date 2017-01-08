@@ -1,0 +1,11 @@
+This repository is a proof of concept on how to dockerize a simple ASP.NET application.
+Since I often work with PowerShell modules and I need an internal repository for testing, I chose to dockerize a **Mini NuGet Server** using the nuget package [NuGet.Server](https://www.nuget.org/packages/NuGet.Server/).
+
+Within this repository each branch represents a certain stage in the proof of concept. 
+Use the branch compare to see the code changes.
+
+1. [BuildAutomationReady](tree/BuildAutomationReady) is the starting point.
+  - Source code
+  - Powershell automation to produce a container image **asarafian/mininugetserver**.
+  - Scripts to help run the container image.
+
