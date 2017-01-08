@@ -9,4 +9,7 @@ Use the branch compare to see the code changes.
   - Powershell automation to produce a container image **asarafian/mininugetserver**.
   - Scripts to help run the container image.
   - Issue [Automate the build a default container image](https://github.com/Sarafian/MiniNugetServer/issues/4).
+2. [DynamicApiKey](https://github.com/Sarafian/MiniNugetServer/tree/DynamicApiKey) is the branch that allows running the image with your own configuration options
+  - **In progress**
+  - Issue [Run the container with dynamic apikey value](https://github.com/Sarafian/MiniNugetServer/issues/1).
 
