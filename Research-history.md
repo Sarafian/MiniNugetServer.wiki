@@ -8,5 +8,5 @@ Use the branch compare to see the code changes.
   - Source code
   - Powershell automation to produce a container image **asarafian/mininugetserver**.
   - Scripts to help run the container image.
-  - Issue #4
+  - Issue [Automate the build a default container image](https://github.com/Sarafian/MiniNugetServer/issues/4).
 
