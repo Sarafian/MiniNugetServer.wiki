@@ -32,5 +32,5 @@ Use the branch compare to see the code changes.
     1. Install necessary windows features.
     1. Invoke the build and publish. This step includes installing the necessary Windows-SDK and MSBuiltTools2015
     1. Configure IIS
-  - Issue [Move the build/publish of the site in the docker build file].(https://github.com/Sarafian/MiniNugetServer/issues/11).
+  - Issue [Move the build/publish of the site in the docker build file](https://github.com/Sarafian/MiniNugetServer/issues/11).
 
