@@ -21,4 +21,16 @@ Use the branch compare to see the code changes.
 1. [MountVolume](https://github.com/Sarafian/MiniNugetServer/tree/mountvolume) is the branch that showcases how to use a folder on the host as the package folder for the nuget server. **[Done]**
   - Verified that the container could work with mounted volumes and updated the examples.
   - Issue [Use a volume based directory for the Package folder](https://github.com/Sarafian/MiniNugetServer/issues/10).
+1. [buildincontainer](https://github.com/Sarafian/MiniNugetServer/tree/buildincontainer) is the branch that made the container self contained.
+  - Build process is moved into the container.
+  - Target framework changed from **.net462** to **.net46**.
+  - Docker file is structured in manner that makes easy to comment lines from the `RUN` statements.
+  - Docker file and scripts are positioned with the same relative paths as when they executed from within the container.
+  - The sequence is summarized like this
+    1. Add the repository inside the container and copy the necessary scripts.
+    1. Add the [ServiceMonitor.exe](https://github.com/Microsoft/iis-docker/blob/master/windowsservercore/ServiceMonitor.exe?raw=true)
+    1. Install necessary windows features.
+    1. Invoke the build and publish. This step includes installing the necessary Windows-SDK and MSBuiltTools2015
+    1. Configure IIS
+  - Issue [Move the build/publish of the site in the docker build file].(https://github.com/Sarafian/MiniNugetServer/issues/11).
 
