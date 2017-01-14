@@ -42,7 +42,7 @@ Within this repository each branch represents a certain stage in the proof of co
 1. [Test the image with powershell](https://github.com/Sarafian/MiniNugetServer/issues/8). **[Done]**
   - Pester scripts added.
   - Updated information on the README.
-  - Branch [Pester](https://github.com/Sarafian/MiniNugetServer/tree/Pester).
-  - [Code changes](https://github.com/Sarafian/MiniNugetServer/compare/compose...Pester?expand=1)
+  - Branch [Pester](https://github.com/Sarafian/MiniNugetServer/tree/pester).
+  - [Code changes](https://github.com/Sarafian/MiniNugetServer/compare/compose...pester?expand=1)
 1. [Automate the publish process](https://github.com/Sarafian/MiniNugetServer/issues/7). **In progress**
 1. [Publish the image to docker hub](https://github.com/Sarafian/MiniNugetServer/issues/8). **In progress**
