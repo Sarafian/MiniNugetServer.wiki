@@ -19,11 +19,11 @@ Within this repository each branch represents a certain stage in the proof of co
   - Branch [DynamicApiKey](https://github.com/Sarafian/MiniNugetServer/tree/DynamicApiKey).
   - [Code changes](https://github.com/Sarafian/MiniNugetServer/compare/BuildAutomationReady...DynamicApiKey?expand=1)
   - **Please provide feedback to the solution**.
-1.  [Move the build/publish of the site in the docker build file](https://github.com/Sarafian/MiniNugetServer/issues/11). **[Done]**
+1. [Use a volume based directory for the Package folder](https://github.com/Sarafian/MiniNugetServer/issues/10). **[Done]**
   - Verified that the container could work with mounted volumes and updated the examples.
   - Branch [MountVolume](https://github.com/Sarafian/MiniNugetServer/tree/mountvolume).
   - [Code changes](https://github.com/Sarafian/MiniNugetServer/compare/DynamicApiKey...mountvolume?expand=1)
-1.  is the branch that made the container self contained. **[Done]**
+1. [Move the build/publish of the site in the docker build file](https://github.com/Sarafian/MiniNugetServer/issues/11). **[Done]**
   - Build process is moved into the container.
   - Target framework changed from **.net462** to **.net46**.
   - Docker file is structured in manner that makes easy to comment lines from the `RUN` statements.
