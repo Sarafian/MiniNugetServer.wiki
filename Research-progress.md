@@ -4,24 +4,26 @@ Since I often work with PowerShell modules and I need an internal repository for
 Within this repository each branch represents a certain stage in the proof of concept also matching a specific issue. 
 **Compare the branch from each step with the previous one to see the code changes**.
 
-1. [BuildAutomationReady](https://github.com/Sarafian/MiniNugetServer/tree/BuildAutomationReady) is the starting point. **[Done]**
+1. [Automate the build a default container image](https://github.com/Sarafian/MiniNugetServer/issues/4). **[Done]**
   - Source code
   - Powershell automation to produce a container image **asarafian/mininugetserver**.
   - Scripts to help run the container image.
-  - Issue [Automate the build a default container image](https://github.com/Sarafian/MiniNugetServer/issues/4).
-1. [DynamicApiKey](https://github.com/Sarafian/MiniNugetServer/tree/DynamicApiKey) is the branch that allows running the image with your own configuration options. **[Done]**
+  - Branch [BuildAutomationReady](https://github.com/Sarafian/MiniNugetServer/tree/BuildAutomationReady).
+1. [Run the container with dynamic apikey value](https://github.com/Sarafian/MiniNugetServer/issues/1). **[Done]**
   - The repository is enhanced with a couple of scripts to debug and run the container image.
   - The [microsoft/aspnet](https://hub.docker.com/r/microsoft/aspnet/) image depends on the [microsoft/iis](https://hub.docker.com/r/microsoft/iis/) that specifies an `ENTRYPOINT` referencing the `ServiceMonitor.exe`. The `ENTRYPOINT` is inherited to the **microsoft/aspnet** and then to **asarafian/mininugetserver**. Once the `ENTRYPOINT` is defined in a docker container file it is impossible to run something in between such as a configuration script. For this reason, I changed the referenced image to [microsoft/windowsservercore](https://hub.docker.com/r/microsoft/windowsservercore/), copied the code from the build files of [microsoft/iis](https://hub.docker.com/r/microsoft/iis/) and [microsoft/aspnet](https://hub.docker.com/r/microsoft/aspnet/) and added a `CMD` statement to a script that
     1. Stops the IIS websites.
     1. Modifies the config files.
     1. Starts the IIS websites.
     1. Executes the ServiceUser.exe.
-  - Issue [Run the container with dynamic apikey value](https://github.com/Sarafian/MiniNugetServer/issues/1).
+  - Branch [DynamicApiKey](https://github.com/Sarafian/MiniNugetServer/tree/DynamicApiKey).
+  - [Code changes](https://github.com/Sarafian/MiniNugetServer/compare/BuildAutomationReady...DynamicApiKey?expand=1
   - **Please provide feedback to the solution**.
-1. [MountVolume](https://github.com/Sarafian/MiniNugetServer/tree/mountvolume) is the branch that showcases how to use a folder on the host as the package folder for the nuget server. **[Done]**
+1.  [Move the build/publish of the site in the docker build file](https://github.com/Sarafian/MiniNugetServer/issues/11). **[Done]**
   - Verified that the container could work with mounted volumes and updated the examples.
-  - Issue [Use a volume based directory for the Package folder](https://github.com/Sarafian/MiniNugetServer/issues/10).
-1. [buildincontainer](https://github.com/Sarafian/MiniNugetServer/tree/buildincontainer) is the branch that made the container self contained. **[Done]**
+  - Branch [MountVolume](https://github.com/Sarafian/MiniNugetServer/tree/mountvolume).
+  - [Code changes](https://github.com/Sarafian/MiniNugetServer/compare/DynamicApiKey...mountvolume?expand=1
+1.  is the branch that made the container self contained. **[Done]**
   - Build process is moved into the container.
   - Target framework changed from **.net462** to **.net46**.
   - Docker file is structured in manner that makes easy to comment lines from the `RUN` statements.
@@ -32,12 +34,15 @@ Within this repository each branch represents a certain stage in the proof of co
     1. Install necessary windows features.
     1. Invoke the build and publish. This step includes installing the necessary Windows-SDK and MSBuiltTools2015
     1. Configure IIS
-  - Issue [Move the build/publish of the site in the docker build file](https://github.com/Sarafian/MiniNugetServer/issues/11).
-1. [MountVolume](https://github.com/Sarafian/MiniNugetServer/tree/compose) is the branch that showcases how to scale the container with docker-compose. **[Done]**
-  - Issue [Load balance multiple instances](https://github.com/Sarafian/MiniNugetServer/issues/9).
-1. [Pester](https://github.com/Sarafian/MiniNugetServer/tree/pester) is the branch that showcased testing the repository with Pester scripts. **[Done]**
+  - Branch [buildincontainer](https://github.com/Sarafian/MiniNugetServer/tree/buildincontainer).
+  - [Code changes](https://github.com/Sarafian/MiniNugetServer/compare/mountvolume...buildincontainer?expand=1
+1. [Load balance multiple instances](https://github.com/Sarafian/MiniNugetServer/issues/9). **[Done]**
+  - Branch [compose](https://github.com/Sarafian/MiniNugetServer/tree/compose).
+  - [Code changes](https://github.com/Sarafian/MiniNugetServer/compare/buildincontainer...compose?expand=1
+1. [Test the image with powershell](https://github.com/Sarafian/MiniNugetServer/issues/8). **[Done]**
   - Pester scripts added.
-  - Updated information on the readme.
-  - Issue [Load balance multiple instances](https://github.com/Sarafian/MiniNugetServer/issues/8).
+  - Updated information on the README.
+  - Branch [Pester](https://github.com/Sarafian/MiniNugetServer/tree/Pester).
+  - [Code changes](https://github.com/Sarafian/MiniNugetServer/compare/compose...Pester?expand=1
 1. [Automate the publish process](https://github.com/Sarafian/MiniNugetServer/issues/7). **In progress**
 1. [Publish the image to docker hub](https://github.com/Sarafian/MiniNugetServer/issues/8). **In progress**
