@@ -2,7 +2,7 @@ This repository is a proof of concept on how to dockerize a simple ASP.NET appli
 Since I often work with PowerShell modules and I need an internal repository for testing, I chose to dockerize a **Mini NuGet Server** using the nuget package [NuGet.Server](https://www.nuget.org/packages/NuGet.Server/).
 
 Within this repository each branch represents a certain stage in the proof of concept also matching a specific issue. 
-Use the branch compare to see the code changes.
+**Compare the branch from each step with the previous one to see the code changes**.
 
 1. [BuildAutomationReady](https://github.com/Sarafian/MiniNugetServer/tree/BuildAutomationReady) is the starting point. **[Done]**
   - Source code
@@ -21,7 +21,7 @@ Use the branch compare to see the code changes.
 1. [MountVolume](https://github.com/Sarafian/MiniNugetServer/tree/mountvolume) is the branch that showcases how to use a folder on the host as the package folder for the nuget server. **[Done]**
   - Verified that the container could work with mounted volumes and updated the examples.
   - Issue [Use a volume based directory for the Package folder](https://github.com/Sarafian/MiniNugetServer/issues/10).
-1. [buildincontainer](https://github.com/Sarafian/MiniNugetServer/tree/buildincontainer) is the branch that made the container self contained.
+1. [buildincontainer](https://github.com/Sarafian/MiniNugetServer/tree/buildincontainer) is the branch that made the container self contained. **[Done]**
   - Build process is moved into the container.
   - Target framework changed from **.net462** to **.net46**.
   - Docker file is structured in manner that makes easy to comment lines from the `RUN` statements.
@@ -35,4 +35,9 @@ Use the branch compare to see the code changes.
   - Issue [Move the build/publish of the site in the docker build file](https://github.com/Sarafian/MiniNugetServer/issues/11).
 1. [MountVolume](https://github.com/Sarafian/MiniNugetServer/tree/compose) is the branch that showcases how to scale the container with docker-compose. **[Done]**
   - Issue [Load balance multiple instances](https://github.com/Sarafian/MiniNugetServer/issues/9).
-
+1. [Pester](https://github.com/Sarafian/MiniNugetServer/tree/pester) is the branch that showcased testing the repository with Pester scripts. **[Done]**
+  - Pester scripts added.
+  - Updated information on the readme.
+  - Issue [Load balance multiple instances](https://github.com/Sarafian/MiniNugetServer/issues/8).
+1. [Automate the publish process](https://github.com/Sarafian/MiniNugetServer/issues/7). **In progress**
+1. [Publish the image to docker hub](https://github.com/Sarafian/MiniNugetServer/issues/8). **In progress**
